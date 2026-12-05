@@ -1,0 +1,4 @@
+interface:
+  display_name: "MOSS 提示词"
+  short_description: "为 MOSS-Image 编写真人人像、二次元插画、中文海报与受控 Layout 正向提示词"
+  default_prompt: "Use $moss-image-prompt-engineering to turn my visual idea into a complete MOSS-Image Caption, Tag, or compiled Layout prompt."

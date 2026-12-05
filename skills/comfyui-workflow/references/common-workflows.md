@@ -75,6 +75,19 @@ VAEDecode → SaveImage
 - Default resolution: 1024x1024
 - VAE loaded separately with VAELoader
 
+## MOSS-Image (SFT 25-step)
+```
+UNETLoader (moss_image_sft_*) → SkipLayerGuidanceDiTSimple(single_layers="22", 0.0–0.5) → MODEL
+CLIPLoader (qwen3.5_9b_*, type="moss_image") → CLIP
+    ├── CLIPTextEncode (positive, detailed LLM-expanded prompt) → CONDITIONING
+    └── CLIPTextEncode (negative) → CONDITIONING
+ResolutionSelector(multiple=16) → EmptyLatentImage → LATENT
+KSampler(steps=25, cfg=3.0, sampler_name="er_sde", scheduler="simple") → LATENT
+VAELoader(flux2-vae.safetensors) + VAEDecode → IMAGE → SaveImage
+```
+- Reference template: `assets/templates/MOSS v2.json`.
+- Prompting note: MOSS excels at strict instruction following and native Chinese in-image text rendering, but does not auto-complete terse prompts like Krea 2; pair with an LLM prompt expander when starting from short user ideas.
+
 ## Wan 2.2 Text-to-Video
 ```
 UNETLoader → MODEL
@@ -131,6 +144,20 @@ SaveAnimatedWEBP
 - Guidance: 3.5
 - Sampler: euler
 - Scheduler: simple or beta
+
+### MOSS-Image (SFT)
+- Resolution: 1.2–2.0 MP, width & height multiples of 16 (e.g., 9:16 `848x1488`, 16:9 `1936x1088`)
+- Steps: 25
+- CFG: 3.0 (with `SkipLayerGuidanceDiTSimple`, `single_layers="22"`, `0.0–0.5`)
+- Sampler: `er_sde`
+- Scheduler: `simple`
+
+### Krea 2 Turbo
+- Resolution: 2.0 MP, width & height multiples of 24 (e.g., 2:3 `1152x1728`, 16:9 `1920x1080`)
+- Steps: 8 (or 10 with `euler_ancestral + simple` for softer portrait film look)
+- CFG: 1.0 (with `ConditioningZeroOut`)
+- Sampler: `euler`
+- Scheduler: `simple`
 
 ### Wan 2.2
 - Resolution: 832x480 (landscape), 480x832 (portrait)

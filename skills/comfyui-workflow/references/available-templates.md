@@ -4,7 +4,7 @@ All paths are relative to `assets/templates/`. Some traditional templates may be
 
 ## Project example workflows
 
-These are archived working examples rather than universal baselines. For a workflow targeting a new model, prefer the Krea2, InfiniteYou, FLUX.2 klein, Qwen Edit, and Z-Image examples below as structural references before consulting older templates. Preserve useful graph structure, but verify and update every model, node contract, widget value, sampler setting, and custom-node dependency against the target ComfyUI instance.
+These are archived working examples rather than universal baselines. For a workflow targeting a new model, prefer the Krea2, MOSS, InfiniteYou, FLUX.2 klein, Qwen-Image 2.1 / Qwen Edit, and Z-Image examples below as structural references before consulting older templates. Preserve useful graph structure, but verify and update every model, node contract, widget value, sampler setting, and custom-node dependency against the target ComfyUI instance.
 
 | Example | Purpose |
 | --- | --- |
@@ -16,6 +16,7 @@ These are archived working examples rather than universal baselines. For a workf
 | `Krea2 Turbo generate training data workflow.json` | Krea 2 Turbo training-data generation example. |
 | `Krea2 Turbo Standard 4k Workflow v2.json` | Krea 2 Turbo 4K example with second sampling; each upscale control connects within its own group. |
 | `Krea2 Turbo Standard 4k Workflow v2 (no Second Sampling).json` | Krea 2 Turbo 4K example without second sampling; each upscale control connects within its own group. |
+| `MOSS v2.json` | MOSS-Image SFT 25-step text-to-image example (`qwen3.5_9b` `moss_image` CLIP, `flux2-vae`, `SkipLayerGuidanceDiTSimple`, `er_sde + simple`), with portrait, Chinese-text poster, scene, and anime prompt notes. |
 | `▶▷Flux2-klein-高清生图流.json` | FLUX.2 klein high-resolution generation example. |
 | `▶▷Qwen-image21-图像编辑+生图流（整合）.json` | Qwen-Image 2.1 unified image editing and generation example; preferred for new Qwen editing workflows. |
 | `▶▷Qwen-Edit2511-GGUF千问编辑流.json` | Qwen Image Edit 2511 GGUF editing example for existing installations. |

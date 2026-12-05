@@ -21,6 +21,9 @@ For each model, provide:
 | FLUX diffusion model | `models/diffusion_models/` | `black-forest-labs/FLUX.1-dev` |
 | FLUX CLIP/T5 encoders | `models/text_encoders/` | `comfyanonymous/flux_text_encoders` |
 | FLUX AE | `models/vae/` | `black-forest-labs/FLUX.1-dev` |
+| MOSS-Image diffusion models | `models/diffusion_models/` | `Comfy-Org/MOSS-Image` on Hugging Face (upstream: `OpenMOSS/MOSS-Image`) |
+| MOSS-Image text encoder (Qwen3.5-9B) | `models/text_encoders/` | `Comfy-Org/MOSS-Image` on Hugging Face |
+| MOSS-Image VAE (Flux2 VAE) | `models/vae/` | `Comfy-Org/MOSS-Image` on Hugging Face |
 | Wan diffusion models | `models/diffusion_models/` | `Comfy-Org/Wan_2.2_ComfyUI_Repackaged` |
 | Wan UMT5 | `models/text_encoders/` | `Comfy-Org/Wan_2.2_ComfyUI_Repackaged` |
 | Wan VAE | `models/vae/` | `Comfy-Org/Wan_2.2_ComfyUI_Repackaged` |

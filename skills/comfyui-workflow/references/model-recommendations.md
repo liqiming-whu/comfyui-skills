@@ -6,12 +6,16 @@
 
 Qwen-Image 2.1 发布状态与示例更新：2026-10-05。
 
+主流文生图格局与 MOSS-Image 工作流更新：2026-12-05。
+
 ## 当前主流模型格局
 
-本节是本项目综合 B 站热度、社区口碑、Civitai、Hugging Face、魔搭下载量及近期趋势后形成的选型结论，不是模型厂商声明，也不是永久排名。后续以真实工作流测试和社区趋势变化持续修订。
+本节是本项目综合 B 站热度、社区口碑、Civitai、Hugging Face、魔搭下载量、本地实测及近期趋势后形成的选型结论，不是模型厂商声明，也不是永久排名。后续以真实工作流测试和社区趋势变化持续修订。
 
-- **文生图默认首选：Krea 2。** 新建通用文生图工作流时优先从官方 Turbo 或任务匹配的主流社区版开始；训练和后训练仍区分官方 RAW。
-- **图像编辑优势模型：FLUX.2 [klein] 9B 与 Qwen-Image 2.1。** 涉及多参考图、语义编辑、外观保持或文字编辑时优先评估这两条路线，不因 Krea 2 是文生图首选而强行替换。
+- **文生图主流双路线：Krea 2 与 MOSS-Image（MOSS）。**
+  - **Krea 2**：8 步 Turbo 速度快、自带较强的画面补齐与构图脑补能力，且社区微调与人像/风格 LoRA 生态成熟；适合常规快速生图、较简短提示词直出以及需要搭配人物/风格 LoRA 的工作流（训练和后训练仍区分官方 RAW）。
+  - **MOSS-Image（MOSS）**：核心优势是**指令遵循非常强**（长段中英文描述、严苛空间构图、多主体/反重力等复杂约束表现稳健），并且**原生支持图片中的中文文字显示**（海报、标语、排版等需求尤为突出）。但 MOSS **对提示词质量与细节完整度要求非常高**，不像 Krea 2 具备较强的自动补齐能力；如果输入过于简略，画面容易偏平。实际使用时**建议搭配 LLM 先对需求进行完整扩写**（补齐主体、材质、构图、光线、氛围、镜头与文字样式），再送入 MOSS 生图。
+- **图像编辑首选：Qwen-Image 2.1（qwen2.1）。** 涉及多参考图、语义编辑、局部修改、外观保持或文字编辑时依然优先选择 Qwen-Image 2.1（可替代 Qwen-Image-Edit 2511），不因文生图主力转向 Krea 2 / MOSS 而强行替换；FLUX.2 [klein] 9B 作为并行的本地图像编辑备选路线保留。
 - **轻量文生图选择：Z-Image。** 资源受限、少步快速生成或需要较轻本地方案时优先评估 Z-Image / Z-Image-Turbo。
 - **视频生成默认首选：MiniMax H3。** 截至 2026-09，本项目将其视为社区热度与综合能力上的绝对主流；新建通用文生视频或图生视频工作流时优先评估 H3，只有硬件、节点、许可证、任务能力或已有资产不匹配时再选择 Wan 2.2、LTX-2.3 等方案。
 
@@ -99,7 +103,7 @@ Z-Image 是当前轻量路线的优先选择。具体显存占用仍取决于精
 - 当前优先版本：[Qwen/Qwen-Image-2.1](https://huggingface.co/Qwen/Qwen-Image-2.1)，发布说明见[官方博客](https://qwen.ai/blog?id=qwen-image-2.1)。
 - 社区量化与改版：用户提供明确链接时优先评估，但需确认量化格式、文本编码器、VAE 和 ComfyUI 加载节点匹配。
 
-Qwen-Image 2.1 已发布，统一支持文生图与图像编辑。官方模型卡说明其支持多参考图、局部编辑与人物或产品身份保持。本项目认为其图像编辑表现出色，可以替代 Qwen-Image-Edit 2511；新建 Qwen 编辑工作流时优先采用 2.1，并参考 `▶▷Qwen-image21-图像编辑+生图流（整合）.json`。迁移时核对对应模型、编码器、VAE 和节点契约，不把不同版本当成可直接互换的 checkpoint。
+Qwen-Image 2.1 已发布，统一支持文生图与图像编辑。官方模型卡说明其支持多参考图、局部编辑与人物或产品身份保持。本项目将 Qwen-Image 2.1 视为**当前图像编辑的首选方案**，可替代 Qwen-Image-Edit 2511；新建图像编辑工作流时优先采用 2.1，并参考 `▶▷Qwen-image21-图像编辑+生图流（整合）.json`。迁移时核对对应模型、编码器、VAE 和节点契约，不把不同版本当成可直接互换的 checkpoint。
 
 ### Anima
 
@@ -112,7 +116,7 @@ Qwen-Image 2.1 已发布，统一支持文生图与图像编辑。官方模型�
 - 官方 Turbo：[krea/Krea-2-Turbo](https://huggingface.co/krea/Krea-2-Turbo)
 - 社区版：见下表的精确版本页面；模型文件、文本编码器、VAE 和加载节点仍需按对应模型页与目标 ComfyUI 实例核对。
 
-Krea 2 是当前文生图默认首选。官方 RAW 是未蒸馏基础模型，适合训练、微调和后训练；下面的官方推荐参数专指 Turbo，不得套用到 RAW。
+Krea 2 与 MOSS-Image 并列为当前文生图主流路线。Krea 2 擅长 8 步高分辨率快速出图、对简略提示词有较强的自动补齐能力，且社区人像/风格 LoRA 生态成熟。官方 RAW 是未蒸馏基础模型，适合训练、微调和后训练；下面的官方推荐参数专指 Turbo，不得套用到 RAW。
 
 ### Krea 2 采样参数
 
@@ -129,6 +133,29 @@ Krea 2 是当前文生图默认首选。官方 RAW 是未蒸馏基础模型，�
 通用起点：需要稳定和可复现性时使用 `euler + simple`；需要更强随机性和创造力时使用 `euler_ancestral + beta`。大多数 Turbo 或社区优化版先在 8–12 steps、CFG 1 附近测试。模型页给出专用参数时，以该版本参数为先；不要为了套用通用起点覆盖作者建议。
 
 参数名称采用 ComfyUI 常见内部值：Euler a 记作 `euler_ancestral`，Beta 记作 `beta`。实际下拉值仍以目标实例 `/object_info` 为准。相同提示词比较不同 Krea 2 版本时，先分别使用各版本推荐参数评估完整配置，再增加统一参数对照组；两类结果不能混为同一实验。
+
+### MOSS-Image（MOSS）
+
+- 官方仓库：[OpenMOSS/MOSS-Image](https://github.com/OpenMOSS/MOSS-Image)
+- ComfyUI 重打包：[Comfy-Org/MOSS-Image](https://huggingface.co/Comfy-Org/MOSS-Image)
+- 仓库示例模板：`MOSS v2.json`（已校验并入 `assets/templates/`）
+
+MOSS-Image 与 Krea 2 并列为当前主流文生图模型，两者分工互补：
+
+- **核心优势**：**指令遵循非常强**（对长段中英文描述、细节元素、严苛空间关系与反重力等复杂约束执行稳定），并且**原生支持图片中的中文文字渲染**（适合中文海报、标题排版与文化题材）。
+- **提示词门槛与 LLM 扩写**：MOSS **对提示词的完整度与描述质量要求非常高**，不像 Krea 2 自带较强的细节补齐能力。若只输入简短关键词，出图容易单薄或偏平；**推荐搭配 LLM（如本仓库的 `comfyui_LLM_party` 节点或外部大模型）先将简短意图扩写为结构清晰、要素完整的详细描述**（涵盖主体姿态、服饰材质、构图三分/景别、光源方向、色温氛围与画内文字排版）。真人人像摄影、二次元/IP 插画、中文海报与多格分镜可配合 `moss-image-prompt-engineering` Skill，复杂空间巨构任务可配合 `moss-image-megastructure-prompts` Skill 生成自然语言 Caption 或受控 Layout。
+- **模板参考配置（`MOSS v2.json`）**：
+
+| 组件 / 参数 | 模板默认值 | 说明 |
+| --- | --- | --- |
+| UNET (`UNETLoader`) | `Moss_image\moss_image_sft_int8_convrot.safetensors` | 5 GB 级 `int8_convrot` 量化权重；与 `bf16` 视觉高度接近且速度明显更快。 |
+| CLIP (`CLIPLoader`) | `qwen3.5_9b_int8_convrot.safetensors`（`type="moss_image"`） | 需目标 ComfyUI 版本支持 `moss_image` CLIP 类型。 |
+| VAE (`VAELoader`) | `flux2-vae.safetensors` | 配套 Flux2 VAE（官方包亦提供 `flux2-vae_small`）。 |
+| 模型引导 | `SkipLayerGuidanceDiTSimple`（`single_layers="22"`, `0.0–0.5`） | SFT 25 步标准引导节点，接在 `UNETLoader` 与 `KSampler` 之间。 |
+| 采样器 (`KSampler`) | `er_sde` + `simple`，`25 steps`，`CFG 3.0` | 25 步 SFT 基准参数；分辨率宽高需为 `16` 的倍数（如 `ResolutionSelector` `multiple=16`）。 |
+| 负面提示词 | `worst quality, bad anatomy, watermark, jpeg artifact` | 配合 `CFG 3.0` 使用；若改用 8 步蒸馏 Turbo / 8 步加速 LoRA，应关闭 SLG 并将步数与 CFG 调整为 8 步、`CFG 1.0`（以具体版本说明为准）。 |
+
+注：`MOSS v2.json` 中包含 `Seed (rgthree)`、`Label (rgthree)` 和 `easy cleanGpuUsed` 等辅助节点，目标实例未安装对应自定义节点时可直接用核心 `KSampler` 内置 seed 并在 `VAEDecode → SaveImage` 之间直连替代。
 
 ## 当前视频模型推荐
 

@@ -19,7 +19,7 @@ Read [references/common-workflows.md](references/common-workflows.md) when plann
 Read [references/model-recommendations.md](references/model-recommendations.md) whenever selecting or replacing a model or choosing model-specific sampler settings, including `comfyui_LLM_party` workflows; treat it and the shipped templates as the repository baseline, then verify executable names and sampler options against the target runtime.
 Read [references/workflow-json-rules.md](references/workflow-json-rules.md) when creating a UI JSON from scratch. Treat its rules as preferred conventions rather than unconditional rewrite requirements. Read [references/available-templates.md](references/available-templates.md) before choosing or composing a template. Read [references/model-download-guide.md](references/model-download-guide.md) when the output needs model placement and download instructions.
 
-Some older files in `assets/templates/` may no longer reflect current models, nodes, or frontend behavior. When building a workflow for a new model, prefer the migrated Krea2, InfiniteYou, FLUX.2 klein, Qwen Edit, and Z-Image examples as structural references. Adapt them to the requested task and verify every node contract and model dependency; do not copy graph-specific settings blindly.
+Some older files in `assets/templates/` may no longer reflect current models, nodes, or frontend behavior. When building a workflow for a new model, prefer the migrated Krea2, MOSS, InfiniteYou, FLUX.2 klein, Qwen-Image 2.1 / Qwen Edit, and Z-Image examples as structural references. Adapt them to the requested task and verify every node contract and model dependency; do not copy graph-specific settings blindly.
 
 ## Workflow requirements
 

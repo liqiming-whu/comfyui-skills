@@ -10,7 +10,14 @@
 - 本机环境作为当前实验平台，不将其模型路径、硬件结果或插件状态直接视为其他机器的通用结论。
 - 后续计划逐步收集主流 Krea 2 社区版本；每个版本在下载和测试前分别核对来源、许可、文件标识、改动说明和运行依赖。
 
-## 当前进展（2026-10-05）
+## 当前进展（2026-12-05）
+
+- **主流模型格局更新**：文生图更新为 **Krea 2 与 MOSS-Image（MOSS）并行双主流**。MOSS 指令遵循极强且原生支持图内中文显示，但对提示词完整度要求高（不像 Krea 2 具备较强自动补齐能力），推荐搭配 LLM 进行提示词扩写；图像编辑依然**优先选择 Qwen-Image 2.1**。
+- **MOSS 工作流模板迁入**：将本机实测通过的 `MOSS v2.json`（25 步 SFT、`qwen3.5_9b` `moss_image` CLIP、`flux2-vae`、`SkipLayerGuidanceDiTSimple`、`er_sde + simple`）加入 `skills/comfyui-workflow/assets/templates/`，模板总数增至 49 份，并同步更新了模型推荐、模板索引、常见连接模式与下载指南。
+- **MOSS 通用提示词技能上线**：新增 `skills/moss-image-prompt-engineering/`（整编自 **B站-是古手梨花sama** 的 MOSS 人像 v3.0 SFW 与二次元 SFW 提示词模板），覆盖真人人像摄影（默认中文）、二次元/IP 插画（默认英文）、双领域可组合词库、中文图文海报与多格 Layout 编排，并附带官方 Apache-2.0 `compile_prompt.py`、只读校验脚本与单元测试。
+- **`krea2-prompt-engineering` 专项引擎扩展**：新增接入 **B站-是古手梨花sama** 的三套 K2 专项参考——`references/anime-engine.md`（纯 SFW 二次元提示词引擎）、`references/anime-wallpaper.md`（v7.0 二次元壁纸与平面视觉设计模板）与 `references/contrast-portrait.md`（SFW v2.7 同角色多态反差人像引擎），并在 `SKILL.md` 新增 1.2–1.4 专项路由及速查索引，同步适配成年人内容边界、LoRA 触发词、静默自检与默认语言规则。
+
+### 历史进展（2026-10-05）
 
 - Qwen-Image 2.1 已发布，统一支持生图与图像编辑；发布状态和功能说明见[官方模型卡](https://huggingface.co/Qwen/Qwen-Image-2.1)。本项目认为其图像编辑表现出色，完全可以替代 Qwen-Image-Edit 2511，后续新建 Qwen 编辑工作流优先采用 2.1。
 - 示例库已同步本机的 9 份工作流，覆盖 InfiniteYou、Qwen-Image 2.1、Krea2 RAW 测试、Turbo 基础生成、训练数据生成、高低 Sigma 和标准 4K 流程，包含无二次采样版本。
